@@ -1,0 +1,45 @@
+@UserManagementAPI_HostAddress = http://localhost:5098
+# Replace this locally with Authentication:DevelopmentToken from User Secrets. Do not commit the real token.
+@UserManagementAPI_Token = replace-with-local-development-token
+
+### List users
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+Authorization: Bearer {{UserManagementAPI_Token}}
+
+###
+
+### Get a user
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Accept: application/json
+Authorization: Bearer {{UserManagementAPI_Token}}
+
+###
+
+### Create a user
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{UserManagementAPI_Token}}
+
+{
+  "name": "Ana Silva",
+  "email": "ana.silva@example.com"
+}
+
+###
+
+### Update a user
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Content-Type: application/json
+Authorization: Bearer {{UserManagementAPI_Token}}
+
+{
+  "name": "Ana Souza",
+  "email": "ana.souza@example.com"
+}
+
+###
+
+### Delete a user
+DELETE {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{UserManagementAPI_Token}}
